@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNH Warranty - Supplier Training (TF)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cnh: {
+              red: '#c8102e',
+              darkred: '#9b0d24',
+              deepred: '#6b0919',
+              darkest: '#4a0611',
+              gray: '#808285',
+              lightgray: '#e6e7e8',
+              bg: '#f5f5f5',
+              text: '#333333'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #ffffff;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Subtle pulse highlight for interactive training guidance */
+    @keyframes trainingPulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.75);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(200, 16, 46, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(200, 16, 46, 0);
+      }
+    }
+
+    .highlight-target {
+      position: relative;
+      z-index: 20;
+      animation: trainingPulse 1.8s infinite;
+      outline: 2px solid #c8102e;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Excel modal styling */
+    .excel-grid th {
+      background-color: #f3f2f1;
+      border: 1px solid #d4d4d4;
+      font-weight: 600;
+      color: #201f1e;
+      white-space: nowrap;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .excel-grid td {
+      border: 1px solid #e1dfdd;
+      white-space: nowrap;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: #201f1e;
+    }
+    .excel-grid tr:hover td {
+      background-color: #f3f9f5;
+    }
+    .excel-row-num {
+      background-color: #f3f2f1;
+      text-align: center;
+      color: #605e5c;
+      font-weight: 500;
+      width: 32px;
+      min-width: 32px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+
+    /* Smooth scrollbar for wide corporate tables */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #bdbdbd;
+      border-radius: 4px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #808285;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== CNH PORTAL HEADER ==================== -->
+  <header class="w-full bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="w-full px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Left: Black CNH Logo Box + Warranty Title -->
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <button onclick="navigateTo('home')" class="bg-black text-white px-4 sm:px-6 h-16 -ml-3 sm:-ml-6 flex items-center justify-center shrink-0 hover:bg-neutral-900 transition-colors" title="CNH Warranty Home">
+          <span class="font-bold text-xl sm:text-2xl tracking-tighter select-none" style="font-family: Arial Black, Inter, sans-serif;">CNH</span>
+        </button>
+        <div class="flex flex-col justify-center min-w-0">
+          <h1 class="text-lg sm:text-2xl font-bold text-black leading-tight truncate">Warranty</h1>
+        </div>
+      </div>
+
+      <!-- Right: Home, Help ?, Avatar & Supplier Info -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="navigateTo('home')" class="w-8 h-8 sm:w-9 sm:h-9 bg-[#3a3a3a] hover:bg-black text-white rounded flex items-center justify-center transition-colors" title="Go to Home">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+          </svg>
+        </button>
+        <button onclick="toggleGuideVisibility()" class="w-8 h-8 sm:w-9 sm:h-9 bg-[#c8102e] hover:bg-[#9b0d24] text-white rounded font-bold text-base flex items-center justify-center transition-colors" title="Show/Hide Training Guide">
+          ?
+        </button>
+        <div class="flex items-center gap-2 pl-1">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-300 text-gray-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+          </div>
+          <div class="hidden md:flex flex-col leading-tight text-left">
+            <span class="text-[11px] font-semibold text-gray-600 tracking-wide uppercase">EXAMPLE SUPPLIER LTD</span>
+            <span class="text-[11px] text-gray-500 font-medium">EX0223A</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breadcrumb bar -->
+    <div class="w-full px-3 sm:px-6 py-1.5 bg-white border-t border-gray-100 text-[11px] sm:text-xs text-gray-600 flex items-center gap-1.5 overflow-x-auto" id="breadcrumb-bar">
+      <!-- Populated dynamically -->
+    </div>
+  </header>
+
+  <!-- ==================== DISCREET INTERACTIVE TRAINING BAR ==================== -->
+  <div id="training-bar" class="w-full bg-[#fef2f2] border-b border-[#f5c2c7] px-3 sm:px-6 py-2.5 transition-all">
+    <div class="max-w-full mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <span id="step-badge" class="shrink-0 bg-[#c8102e] text-white text-[11px] font-bold px-2.5 py-1 rounded uppercase tracking-wide">
+          Step 1 of 5
+        </span>
+        <p id="step-instruction" class="text-xs sm:text-sm text-gray-800 leading-snug">
+          <!-- Dynamic instruction -->
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 flex-wrap">
+        <!-- Mini step dots -->
+        <div class="hidden sm:flex items-center gap-1.5 mr-2" id="step-dots"></div>
+        <button id="btn-prev-step" onclick="goPrevStep()" class="hidden text-xs font-semibold text-gray-700 hover:text-gray-900 border border-gray-300 bg-white hover:bg-gray-50 px-3 py-1.5 rounded transition-colors">
+          &larr; Previous Step
+        </button>
+        <button id="btn-complete-early" onclick="openCompletionModal()" class="hidden text-xs font-semibold bg-[#c8102e] hover:bg-[#9b0d24] text-white px-3 py-1.5 rounded transition-colors">
+          Complete Training
+        </button>
+        <button onclick="resetTraining()" class="text-xs font-medium text-gray-600 hover:text-gray-900 border border-gray-300 bg-white px-2.5 py-1 rounded transition-colors">
+          Restart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full px-3 sm:px-6 py-5 bg-white">
+
+    <!-- INTRO PAGE -->
+    <section id="view-intro" class="w-full">
+      <div class="max-w-3xl mx-auto mt-2 border border-gray-200 rounded-sm overflow-hidden shadow-sm bg-white">
+        <!-- Black Header Banner -->
+        <div class="bg-black text-white px-6 py-5 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="inline-block w-fit bg-[#c8102e] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
+              Supplier Training
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold leading-tight">CNH Supplier Portal — Warranty Module (TF)</h2>
+          </div>
+          <div class="bg-white text-black px-3 py-1.5 font-bold text-sm sm:text-base tracking-tighter select-none shrink-0" style="font-family: Arial Black, Inter, sans-serif;">
+            CNH
+          </div>
+        </div>
+
+        <!-- Body & Cards -->
+        <div class="px-6 py-6 bg-white space-y-5">
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            Welcome to the interactive <strong>Technical Factor (TF)</strong> training. Before opening the portal simulation, here is what you will cover across the 5 guided steps:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Card 1 -->
+            <div class="border border-gray-200 rounded p-4 bg-gray-50/40">
+              <div class="flex items-center gap-2 mb-1.5">
+                <svg class="w-4 h-4 text-[#c8102e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm2.83 7.17l-1.41 4.24-4.24 1.41 1.41-4.24 4.24-1.41z" />
+                </svg>
+                <h3 class="text-xs sm:text-sm font-bold text-gray-900">1. Module &amp; Agreement Navigation</h3>
+              </div>
+              <p class="text-[11px] sm:text-xs text-gray-600 leading-relaxed">
+                Access <strong>Warranty Claims Management</strong> and select an active <strong>TF</strong> agreement from your contract list.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="border border-gray-200 rounded p-4 bg-gray-50/40">
+              <div class="flex items-center gap-2 mb-1.5">
+                <svg class="w-4 h-4 text-[#c8102e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <h3 class="text-xs sm:text-sm font-bold text-gray-900">2. Claims Overview &amp; Cost Breakdown</h3>
+              </div>
+              <p class="text-[11px] sm:text-xs text-gray-600 leading-relaxed">
+                Review field claims where your PN is the causal part, expand cost items using <strong>+</strong> or <strong>+++</strong>, and check the <strong>% of liability</strong>.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="border border-gray-200 rounded p-4 bg-gray-50/40 sm:col-span-2 md:col-span-1">
+              <div class="flex items-center gap-2 mb-1.5">
+                <svg class="w-4 h-4 text-[#c8102e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <h3 class="text-xs sm:text-sm font-bold text-gray-900">3. Financial Overview &amp; Uploads</h3>
+              </div>
+              <p class="text-[11px] sm:text-xs text-gray-600 leading-relaxed">
+                Inspect debit notes, open the detailed <strong>TF Excel report</strong>, and upload supporting documentation via <strong>UPLOAD ANALYSIS</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Row -->
+          <div class="pt-4 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="text-[11px] text-gray-500">
+              Anonymized training environment: <strong class="text-gray-700">EXAMPLE SUPPLIER LTD</strong> (EX0223A)
+            </span>
+            <button onclick="navigateTo('home')" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-5 py-2.5 rounded-sm transition-colors shadow-sm whitespace-nowrap">
+              Start Training &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: HOME (WARRANTY MODULE) -->
+    <section id="view-home" class="w-full hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Red Stacked Menu -->
+        <div class="lg:col-span-4 flex flex-col gap-2">
+          <button onclick="goToAgreements()" class="w-full bg-[#c8102e] hover:bg-[#9b0d24] text-white px-5 py-4 flex items-center gap-4 text-left font-semibold text-sm shadow-sm transition-colors highlight-target">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Warranty Claims Management</span>
+          </button>
+          <button onclick="showToast('In this training, click Warranty Claims Management.', 'info')" class="w-full bg-[#8f0d22] hover:bg-[#730a1b] text-white px-5 py-4 flex items-center gap-4 text-left font-semibold text-sm shadow-sm transition-colors">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            <span>Warranty Agreement in Negotiation</span>
+          </button>
+          <button onclick="showToast('You are currently viewing the interactive TF training.', 'info')" class="w-full bg-[#4a0611] hover:bg-[#36040c] text-white px-5 py-4 flex items-center gap-4 text-left font-semibold text-sm shadow-sm transition-colors">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Warranty Training</span>
+          </button>
+        </div>
+
+        <!-- Right Description Card -->
+        <div class="lg:col-span-8 border border-gray-200 rounded-sm overflow-hidden shadow-sm">
+          <div class="bg-[#d9d9d9] px-4 py-2.5 text-xs font-bold text-gray-800 border-b border-gray-200">
+            Warranty Claims Management
+          </div>
+          <div class="bg-white p-5 text-xs sm:text-sm text-gray-700 leading-relaxed">
+            Find here the ACTIVE warranty agreements, for which claims can arrive, with overviews per warranty agreement on the claims and specific for Claim by Claim type the negotiation functionality.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ACTIVE WARRANTY AGREEMENT OVERVIEW -->
+    <section id="view-agreements" class="w-full hidden">
+      <h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-3">Active Warranty Agreement</h2>
+      <div class="border border-gray-200 rounded-sm overflow-hidden shadow-sm">
+        <div class="bg-[#d9d9d9] px-4 py-2 text-xs font-semibold text-gray-800 border-b border-gray-200">
+          Overview
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[1000px] text-[11px]">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-gray-700 font-semibold">
+                <th class="px-3 py-2.5">WA Number / PIP</th>
+                <th class="px-3 py-2.5">Description</th>
+                <th class="px-3 py-2.5">Recovery Method</th>
+                <th class="px-3 py-2.5">Sector</th>
+                <th class="px-3 py-2.5">Vendor Level</th>
+                <th class="px-3 py-2.5">Vendor</th>
+                <th class="px-3 py-2.5">Valid from</th>
+                <th class="px-3 py-2.5">Valid to</th>
+                <th class="px-3 py-2.5">Submission frequency</th>
+                <th class="px-3 py-2.5 text-center">Feedback Period</th>
+                <th class="px-3 py-2.5 text-center">Document</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-800">
+              <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2.5">
+                  <button onclick="showToast('For this training, click on the TF agreement: 00000000005000002759.', 'info')" class="text-[#c8102e] hover:underline font-medium">
+                    00000000005000000137
+                  </button>
+                </td>
+                <td class="px-3 py-2.5">Example Supplier 1</td>
+                <td class="px-3 py-2.5">POT</td>
+                <td class="px-3 py-2.5">AG, CE</td>
+                <td class="px-3 py-2.5">GU</td>
+                <td class="px-3 py-2.5 text-[#c8102e] cursor-pointer hover:underline" onclick="showToast('Example Supplier 1', 'info')">Show vendor names</td>
+                <td class="px-3 py-2.5">April 01, 2015</td>
+                <td class="px-3 py-2.5">March 31, 2027</td>
+                <td class="px-3 py-2.5"></td>
+                <td class="px-3 py-2.5 text-center">30</td>
+                <td class="px-3 py-2.5 text-center">
+                  <span class="inline-flex text-[#c8102e]" title="PDF Document">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  </span>
+                </td>
+              </tr>
+              <tr class="bg-red-50/30 hover:bg-red-50/60 transition-colors">
+                <td class="px-3 py-2.5">
+                  <button id="btn-wa-tf" onclick="goToClaimsOverview()" class="text-[#c8102e] hover:underline font-bold px-1.5 py-0.5 highlight-target">
+                    00000000005000002759
+                  </button>
+                </td>
+                <td class="px-3 py-2.5 font-medium text-gray-900">Example Supplier 2</td>
+                <td class="px-3 py-2.5"><span class="bg-[#c8102e] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm">TF</span></td>
+                <td class="px-3 py-2.5">AG, CE</td>
+                <td class="px-3 py-2.5">GU</td>
+                <td class="px-3 py-2.5 text-[#c8102e] cursor-pointer hover:underline" onclick="showToast('Example Supplier 2 (EX0223A)', 'info')">Show vendor names</td>
+                <td class="px-3 py-2.5">October 06, 2015</td>
+                <td class="px-3 py-2.5">October 06, 2027</td>
+                <td class="px-3 py-2.5"></td>
+                <td class="px-3 py-2.5 text-center">0</td>
+                <td class="px-3 py-2.5 text-center">
+                  <span class="inline-flex text-[#c8102e]" title="PDF Document">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2.5">
+                  <button onclick="showToast('For this training, click on the TF agreement: 00000000005000002759.', 'info')" class="text-[#c8102e] hover:underline font-medium">
+                    00000000005000004245
+                  </button>
+                </td>
+                <td class="px-3 py-2.5">Example Supplier 3</td>
+                <td class="px-3 py-2.5">CBC</td>
+                <td class="px-3 py-2.5">AG, CE</td>
+                <td class="px-3 py-2.5">GU</td>
+                <td class="px-3 py-2.5 text-[#c8102e] cursor-pointer hover:underline" onclick="showToast('Example Supplier 3', 'info')">Show vendor names</td>
+                <td class="px-3 py-2.5">June 24, 2025</td>
+                <td class="px-3 py-2.5">June 23, 2030</td>
+                <td class="px-3 py-2.5">1 (Weeks)</td>
+                <td class="px-3 py-2.5 text-center">30</td>
+                <td class="px-3 py-2.5 text-center">
+                  <span class="inline-flex text-[#c8102e]" title="PDF Document">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-gray-50">
+                <td class="px-3 py-2.5">
+                  <button onclick="showToast('For this training, click on the TF agreement: 00000000005000002759.', 'info')" class="text-[#c8102e] hover:underline font-medium">
+                    00000000005000001250
+                  </button>
+                </td>
+                <td class="px-3 py-2.5">Example Supplier 4</td>
+                <td class="px-3 py-2.5">POT</td>
+                <td class="px-3 py-2.5">AG, CE</td>
+                <td class="px-3 py-2.5">GU</td>
+                <td class="px-3 py-2.5 text-[#c8102e] cursor-pointer hover:underline" onclick="showToast('Example Supplier 4', 'info')">Show vendor names</td>
+                <td class="px-3 py-2.5">June 01, 2015</td>
+                <td class="px-3 py-2.5">June 23, 2025</td>
+                <td class="px-3 py-2.5"></td>
+                <td class="px-3 py-2.5 text-center">0</td>
+                <td class="px-3 py-2.5 text-center">
+                  <span class="inline-flex text-[#c8102e]" title="PDF Document">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: CLAIMS OVERVIEW -->
+    <section id="view-claims" class="w-full hidden">
+      <h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-3">Claims</h2>
+
+      <!-- Horizontal Tabs -->
+      <div class="flex flex-wrap gap-1 mb-4">
+        <button class="bg-[#c8102e] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm">
+          Claims Overview
+        </button>
+        <button id="tab-financial" onclick="goToFinancialOverview()" class="bg-[#808285] hover:bg-[#66686a] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm transition-colors">
+          Financial Overview
+        </button>
+        <button onclick="showToast('Additional Documents tab: supplementary agreement documents.', 'info')" class="bg-[#808285] hover:bg-[#66686a] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm transition-colors">
+          Additional Documents
+        </button>
+      </div>
+
+      <!-- Collapsible: Warranty agreement header info -->
+      <div class="border border-gray-200 mb-3 rounded-sm overflow-hidden">
+        <button onclick="toggleSection('wa-header-claims')" class="w-full bg-[#d9d9d9] px-4 py-2 flex items-center justify-between text-xs font-semibold text-gray-800 hover:bg-[#cfcfcf] transition-colors">
+          <span>Warranty agreement header info</span>
+          <span id="wa-header-claims-icon">▲</span>
+        </button>
+        <div id="wa-header-claims" class="bg-white p-3 overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[850px] text-[11px]">
+            <thead>
+              <tr class="text-gray-600 font-semibold border-b border-gray-200">
+                <th class="pb-1.5 pr-3">WA Number</th>
+                <th class="pb-1.5 pr-3">Description</th>
+                <th class="pb-1.5 pr-3">Recovery Method</th>
+                <th class="pb-1.5 pr-3">Sector</th>
+                <th class="pb-1.5 pr-3">Vendor Level</th>
+                <th class="pb-1.5 pr-3">Vendor</th>
+                <th class="pb-1.5 pr-3">Valid from</th>
+                <th class="pb-1.5 pr-3">Valid to</th>
+                <th class="pb-1.5 pr-3">Submission frequency</th>
+                <th class="pb-1.5 pr-3">Feedback Period</th>
+                <th class="pb-1.5">Document</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-800">
+              <tr>
+                <td class="pt-2 pr-3 font-medium">00000000005000002759</td>
+                <td class="pt-2 pr-3">Example Supplier 2</td>
+                <td class="pt-2 pr-3 font-semibold text-[#c8102e]">TF</td>
+                <td class="pt-2 pr-3">AG, CE</td>
+                <td class="pt-2 pr-3">GU</td>
+                <td class="pt-2 pr-3 text-[#c8102e] cursor-pointer hover:underline" onclick="showToast('Example Supplier 2 (EX0223A)', 'info')">Show vendor names</td>
+                <td class="pt-2 pr-3">October 06, 2015</td>
+                <td class="pt-2 pr-3">October 06, 2027</td>
+                <td class="pt-2 pr-3">-</td>
+                <td class="pt-2 pr-3">0</td>
+                <td class="pt-2 text-[#c8102e]">PDF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible: Filter -->
+      <div class="border border-gray-200 mb-3 rounded-sm overflow-hidden">
+        <button onclick="toggleSection('filter-claims')" class="w-full bg-[#d9d9d9] px-4 py-2 flex items-center justify-between text-xs font-semibold text-gray-800 hover:bg-[#cfcfcf] transition-colors">
+          <span>Filter</span>
+          <span id="filter-claims-icon">▼</span>
+        </button>
+        <div id="filter-claims" class="bg-white p-4 sm:p-5 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-4 text-xs">
+            <!-- Left Column -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Supplier</label>
+                <select class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]">
+                  <option>None selected</option>
+                  <option>Example Supplier 2</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Causal part</label>
+                <input type="text" class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-gray-800 font-semibold whitespace-nowrap">Submission date between</label>
+                <select class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white min-w-[100px] focus:outline-none focus:border-[#c8102e]">
+                  <option></option>
+                  <option>2026-07</option>
+                  <option>2026-08</option>
+                </select>
+                <span class="text-gray-700 font-medium">and</span>
+                <select class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white min-w-[100px] focus:outline-none focus:border-[#c8102e]">
+                  <option></option>
+                  <option>2026-09</option>
+                  <option>2026-10</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-gray-800 font-semibold whitespace-nowrap">Claim amount between</label>
+                <input type="text" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white w-28 focus:outline-none focus:border-[#c8102e]" />
+                <span class="text-gray-700 font-medium">and</span>
+                <input type="text" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white w-28 focus:outline-none focus:border-[#c8102e]" />
+                <label class="text-gray-800 font-semibold whitespace-nowrap ml-1">Currency</label>
+                <input type="text" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white w-24 focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Failure mode description</label>
+                <input type="text" class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Item description</label>
+                <input type="text" class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-gray-800 font-semibold whitespace-nowrap">Amount of use (km /h) between</label>
+                <input type="text" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white w-28 focus:outline-none focus:border-[#c8102e]" />
+                <span class="text-gray-700 font-medium">and</span>
+                <input type="text" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white w-28 focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="text-gray-800 font-semibold whitespace-nowrap">Vehicle production date between</label>
+                <input type="date" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+                <span class="text-gray-700 font-medium">and</span>
+                <input type="date" class="border border-gray-300 rounded-sm px-2 py-1.5 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Vehicle plant</label>
+                <select class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]">
+                  <option>None selected</option>
+                  <option>CNH SOROCABA</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Claim number</label>
+                <input type="text" class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div>
+                <label class="block text-gray-800 font-semibold mb-1">Dealer claim number</label>
+                <input type="text" class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]" />
+              </div>
+              <div class="lg:pt-[118px]">
+                <label class="block text-gray-800 font-semibold mb-1">Item code</label>
+                <select class="w-full border border-gray-300 rounded-sm px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#c8102e]">
+                  <option></option>
+                  <option>99881122</option>
+                  <option>47749900</option>
+                  <option>84160011</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-center">
+            <button onclick="showToast('Filter applied successfully (example data).', 'info')" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white font-semibold px-6 py-2 rounded-sm text-xs transition-colors shadow-sm">
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Claims Overview Table -->
+      <div class="border border-gray-200 rounded-sm overflow-hidden shadow-sm">
+        <div class="bg-[#d9d9d9] px-4 py-2 flex items-center justify-between text-xs font-semibold text-gray-800 border-b border-gray-200">
+          <span>Claims Overview</span>
+          <span class="text-[10px] font-normal text-gray-600">Click <strong>+++</strong> or the <strong>+</strong> on each row to expand costs</span>
+        </div>
+        <!-- +++ Expand All Bar above Causal part -->
+        <div class="bg-white px-3 py-1.5 border-b border-gray-200 flex items-center gap-2">
+          <button onclick="toggleExpandAllClaims()" class="text-[#c8102e] hover:text-[#9b0d24] font-bold text-sm tracking-widest px-1.5 py-0.5 rounded hover:bg-red-50 transition-colors" title="Expand/Collapse all cost items">
+            +++
+          </button>
+          <span class="text-[10px] text-gray-500">Expand / collapse all example rows</span>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[1250px] text-[11px]">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-gray-700 font-semibold">
+                <th class="px-2 py-2">Causal part</th>
+                <th class="px-2 py-2">Causal part description</th>
+                <th class="px-2 py-2">Defect code</th>
+                <th class="px-2 py-2">Defect description</th>
+                <th class="px-2 py-2">Failure mode code</th>
+                <th class="px-2 py-2">Failure mode description</th>
+                <th class="px-2 py-2">Currency</th>
+                <th class="px-2 py-2 text-center">Other claim documents</th>
+                <th class="px-2 py-2 text-center w-8"></th>
+                <th class="px-2 py-2">Position detail code</th>
+                <th class="px-2 py-2">Position detail description</th>
+                <th class="px-2 py-2">Item code</th>
+                <th class="px-2 py-2">Item description</th>
+                <th class="px-2 py-2 text-right">PN Qty / Unit Work</th>
+                <th class="px-2 py-2 text-right">Value approved</th>
+                <th class="px-2 py-2 text-right">T&C Submitted Value</th>
+                <th class="px-2 py-2 text-right">% of liability</th>
+                <th class="px-2 py-2 text-right">OV Amount Claimed (Final Cost)</th>
+              </tr>
+            </thead>
+            <tbody id="claims-tbody" class="divide-y divide-gray-200 text-gray-800">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <button onclick="openExcelModal()" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-4 py-2 rounded-sm shadow-sm transition-colors">
+          Excel download
+        </button>
+        <button onclick="navigateTo('agreements')" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-4 py-2 rounded-sm shadow-sm transition-colors">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 4: FINANCIAL OVERVIEW -->
+    <section id="view-financial" class="w-full hidden">
+      <h2 class="text-lg sm:text-xl font-semibold text-gray-900 mb-3">Financial Overview</h2>
+
+      <!-- Horizontal Tabs -->
+      <div class="flex flex-wrap gap-1 mb-4">
+        <button onclick="goToClaimsOverview()" class="bg-[#808285] hover:bg-[#66686a] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm transition-colors">
+          Claims Overview
+        </button>
+        <button class="bg-[#c8102e] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm">
+          Financial Overview
+        </button>
+        <button onclick="showToast('Additional Documents tab: supplementary agreement documents.', 'info')" class="bg-[#808285] hover:bg-[#66686a] text-white text-xs font-semibold px-6 py-2.5 min-w-[160px] text-left rounded-t-sm transition-colors">
+          Additional Documents
+        </button>
+      </div>
+
+      <!-- Collapsible: Warranty agreement header info -->
+      <div class="border border-gray-200 mb-4 rounded-sm overflow-hidden">
+        <button onclick="toggleSection('wa-header-fin')" class="w-full bg-[#d9d9d9] px-4 py-2 flex items-center justify-between text-xs font-semibold text-gray-800 hover:bg-[#cfcfcf] transition-colors">
+          <span>Warranty agreement header info</span>
+          <span id="wa-header-fin-icon">▲</span>
+        </button>
+        <div id="wa-header-fin" class="bg-white p-3 overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[850px] text-[11px]">
+            <thead>
+              <tr class="text-gray-600 font-semibold border-b border-gray-200">
+                <th class="pb-1.5 pr-3">WA Number</th>
+                <th class="pb-1.5 pr-3">Description</th>
+                <th class="pb-1.5 pr-3">Recovery Method</th>
+                <th class="pb-1.5 pr-3">Sector</th>
+                <th class="pb-1.5 pr-3">Vendor Level</th>
+                <th class="pb-1.5 pr-3">Vendor</th>
+                <th class="pb-1.5 pr-3">Valid from</th>
+                <th class="pb-1.5 pr-3">Valid to</th>
+                <th class="pb-1.5 pr-3">Feedback Period</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-800">
+              <tr>
+                <td class="pt-2 pr-3 font-medium">00000000005000002759</td>
+                <td class="pt-2 pr-3">Example Supplier 2</td>
+                <td class="pt-2 pr-3 font-semibold text-[#c8102e]">TF</td>
+                <td class="pt-2 pr-3">AG, CE</td>
+                <td class="pt-2 pr-3">GU</td>
+                <td class="pt-2 pr-3 text-[#c8102e]">Show vendor names</td>
+                <td class="pt-2 pr-3">October 06, 2015</td>
+                <td class="pt-2 pr-3">October 06, 2027</td>
+                <td class="pt-2 pr-3">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Debit note Overview -->
+      <div class="border border-gray-200 rounded-sm overflow-hidden shadow-sm">
+        <div class="bg-[#d9d9d9] px-4 py-2 text-xs font-semibold text-gray-800 border-b border-gray-200">
+          Overview
+        </div>
+        <div class="p-3 bg-white border-b border-gray-200 flex gap-2">
+          <button class="bg-[#c8102e] text-white text-xs font-semibold px-4 py-1.5 rounded-sm">Debit note</button>
+          <button onclick="showToast('No reversal debit notes are available in this example.', 'info')" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-4 py-1.5 rounded-sm opacity-90">Reversal debit note</button>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse min-w-[1180px] text-[11px]">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-gray-700 font-semibold">
+                <th class="px-3 py-2 w-8"><input type="checkbox" class="rounded border-gray-300" /></th>
+                <th class="px-3 py-2">Accounting doc. link</th>
+                <th class="px-3 py-2">Accounting document number</th>
+                <th class="px-3 py-2">Reversal</th>
+                <th class="px-3 py-2">Reference period</th>
+                <th class="px-3 py-2">Company name</th>
+                <th class="px-3 py-2">Currency</th>
+                <th class="px-3 py-2 text-right">Document amount</th>
+                <th class="px-3 py-2">Upload user</th>
+                <th class="px-3 py-2">Upload date</th>
+                <th class="px-3 py-2 text-center">Claim details</th>
+                <th class="px-3 py-2 text-center">Technical analysis</th>
+                <th class="px-3 py-2">Action</th>
+              </tr>
+            </thead>
+            <tbody id="debit-tbody" class="divide-y divide-gray-200 text-gray-800">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button onclick="showToast('Selected documents downloaded (simulation).', 'info')" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-4 py-2 rounded-sm shadow-sm">
+          Download documents
+        </button>
+        <button onclick="goToClaimsOverview()" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-4 py-2 rounded-sm shadow-sm">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 5: TRAINING COMPLETED (FULL PAGE VIEW) -->
+    <section id="view-completed" class="w-full hidden">
+      <div class="max-w-5xl mx-auto mt-2 border border-gray-200 rounded-sm overflow-hidden shadow-sm bg-white">
+        <!-- Black Header Banner -->
+        <div class="bg-black text-white px-6 py-5 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="inline-block w-fit bg-[#007a4d] text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-sm uppercase tracking-wider">
+              Completed
+            </span>
+            <h2 class="text-lg sm:text-xl font-bold leading-tight">Training Completed</h2>
+          </div>
+          <div class="bg-white text-black px-3 py-1.5 font-bold text-sm sm:text-base tracking-tighter select-none shrink-0" style="font-family: Arial Black, Inter, sans-serif;">
+            CNH
+          </div>
+        </div>
+
+        <!-- Body & Action Buttons -->
+        <div class="px-6 py-6 bg-white space-y-5">
+          <p class="text-xs sm:text-sm text-gray-800 leading-relaxed">
+            You have reached the end of the <strong>CNH Supplier Portal — Warranty Module (TF)</strong> training. You now know how to locate your agreement, expand claim costs item by item, review details in the Excel report, and upload documentation related to debit notes.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="resetTraining()" class="bg-[#c8102e] hover:bg-[#9b0d24] text-white text-xs font-semibold px-5 py-2.5 rounded-sm transition-colors">
+              Redo Training
+            </button>
+            <button onclick="navigateTo('home')" class="bg-[#1a1a1a] hover:bg-black text-white text-xs font-semibold px-5 py-2.5 rounded-sm transition-colors">
+              Return to Portal (Home)
+            </button>
+            <button onclick="goToClaimsOverview()" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 text-xs font-semibold px-5 py-2.5 rounded-sm transition-colors">
+              Back to Agreement
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: OTHER CLAIM DOCUMENTS UPLOAD ==================== -->
+  <div id="modal-claim-doc" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-md shadow-xl w-full max-w-md overflow-hidden">
+      <div class="bg-[#c8102e] text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-semibold text-sm">Attach Document to Claim</h3>
+        <button onclick="closeModal('modal-claim-doc')" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-5 text-xs sm:text-sm space-y-4">
+        <p class="text-gray-700">
+          Causal Part: <strong id="claim-doc-part" class="text-gray-900"></strong>
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Select file (simulation)</label>
+          <input id="claim-doc-file" type="file" class="w-full text-xs border border-gray-300 rounded p-2 bg-gray-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Comment / Feedback</label>
+          <textarea id="claim-doc-comment" rows="3" placeholder="E.g.: Photographic evidence and lot feedback..." class="w-full text-xs border border-gray-300 rounded p-2 focus:outline-none focus:border-[#c8102e]"></textarea>
+        </div>
+      </div>
+      <div class="bg-gray-50 px-5 py-3 flex justify-end gap-2 border-t border-gray-200">
+        <button onclick="closeModal('modal-claim-doc')" class="px-4 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100">Cancel</button>
+        <button onclick="submitClaimDoc()" class="px-4 py-1.5 text-xs font-semibold text-white bg-[#c8102e] rounded hover:bg-[#9b0d24]">Upload Attachment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EXCEL TF (ClaimTfExcel_EXAMPLE.xlsx) ==================== -->
+  <div id="modal-excel" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-2 sm:p-5">
+    <div class="bg-white rounded-md shadow-2xl w-full max-w-[96vw] max-h-[90vh] flex flex-col overflow-hidden border border-gray-300">
+      <!-- Excel Title Bar -->
+      <div class="bg-[#217346] text-white px-4 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM13 9V3.5L18.5 9H13z"/>
+          </svg>
+          <span>ClaimTfExcel_EXAMPLE.xlsx — TF Preview (Fictional Data)</span>
+        </div>
+        <button onclick="closeExcelModal()" class="text-white/90 hover:text-white text-xl font-bold leading-none px-2">&times;</button>
+      </div>
+
+      <!-- Excel Formula/Info Bar -->
+      <div class="bg-[#f3f2f1] border-b border-gray-300 px-3 py-1.5 text-[11px] text-gray-700 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong>Debit note:</strong> 0024000536 &nbsp;|&nbsp;
+          <strong>Period:</strong> July 2026 - September 2026 &nbsp;|&nbsp;
+          <strong>Total OV Amount Claimed:</strong> <span class="text-[#217346] font-bold">BRL 1,341.33</span>
+        </div>
+        <span class="bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded text-[10px] font-medium">
+          100% fictional data to preserve confidentiality
+        </span>
+      </div>
+
+      <!-- Spreadsheet Grid -->
+      <div class="overflow-auto table-scroll flex-1 bg-white">
+        <table class="excel-grid w-full border-collapse">
+          <thead>
+            <tr>
+              <th class="excel-row-num">#</th>
+              <th>Claim number</th>
+              <th>Dealer claim number</th>
+              <th>Dealer repair market</th>
+              <th>Dealer repair region</th>
+              <th>Failure date</th>
+              <th>Payment date</th>
+              <th>VIN</th>
+              <th>VAN</th>
+              <th>Vehicle plant</th>
+              <th>Vehicle brand</th>
+              <th>Gamma</th>
+              <th>Commercial model</th>
+              <th>Causal part</th>
+              <th>Causal part description</th>
+              <th>Defect code</th>
+              <th>Defect description</th>
+              <th>Failure mode code</th>
+              <th>Failure mode description</th>
+              <th>Currency</th>
+              <th>Position detail code</th>
+              <th>Position detail description</th>
+              <th>Item code</th>
+              <th>Item description</th>
+              <th>PN Qty / Unit work</th>
+              <th>Value approved</th>
+              <th>T&amp;C Submitted Value</th>
+              <th>% of liability</th>
+              <th>OV Amount Claimed (Final Cost)</th>
+            </tr>
+          </thead>
+          <tbody id="excel-tbody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer -->
+      <div class="bg-[#f3f2f1] px-4 py-2.5 border-t border-gray-300 flex items-center justify-between text-xs">
+        <span class="text-gray-600 hidden sm:inline">Scroll horizontally to view all columns in the TF report.</span>
+        <button onclick="closeExcelModal()" class="bg-[#217346] hover:bg-[#1a5c38] text-white font-semibold px-4 py-1.5 rounded">
+          Close Spreadsheet &amp; Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD ANALYSIS ==================== -->
+  <div id="modal-upload-analysis" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-md shadow-xl w-full max-w-md overflow-hidden">
+      <div class="bg-[#c8102e] text-white px-5 py-3 flex items-center justify-between">
+        <h3 class="font-semibold text-sm">Upload Analysis</h3>
+        <button onclick="closeModal('modal-upload-analysis')" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-5 text-xs sm:text-sm space-y-4">
+        <p class="text-gray-700">
+          Debit Note: <strong id="analysis-doc-num" class="text-gray-900">0024000536</strong>
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">File related to the debit note (PDF, XLSX, PPTX)</label>
+          <input id="analysis-file" type="file" class="w-full text-xs border border-gray-300 rounded p-2 bg-gray-50" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Notes</label>
+          <textarea id="analysis-comment" rows="3" placeholder="Add notes regarding the attached document..." class="w-full text-xs border border-gray-300 rounded p-2 focus:outline-none focus:border-[#c8102e]"></textarea>
+        </div>
+      </div>
+      <div class="bg-gray-50 px-5 py-3 flex justify-end gap-2 border-t border-gray-200">
+        <button onclick="closeModal('modal-upload-analysis')" class="px-4 py-1.5 text-xs font-medium text-gray-700 bg-white border border-gray-300 rounded hover:bg-gray-100">Cancel</button>
+        <button onclick="submitTechnicalAnalysis()" class="px-4 py-1.5 text-xs font-semibold text-white bg-[#c8102e] rounded hover:bg-[#9b0d24]">Upload Document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    // ==================== STATE & FICTIONAL DATA ====================
+    let currentStep = 0; // 0 = intro, 1..5 = steps
+    let excelOpenedOnce = false;
+    let activeClaimDocIndex = null;
+    let activeAnalysisRowIndex = null;
+
+    // Fictional Claims data for Step 3
+    const claimsData = [
+      {
+        causalPart: '99881122',
+        causalDesc: 'BUCHA ACO EXEMPLO',
+        defectCode: '606',
+        defectDesc: 'Flaw in material',
+        failureCode: '79105AA',
+        failureDesc: 'GAUGE WHEEL',
+        currency: 'BRL',
+        otherDocs: 0,
+        expanded: false,
+        items: [
+          { code: 'MAT', desc: 'MATERIAL', itemCode: '99881122', itemDesc: 'BUCHA ACO EXEMPLO', qty: '2.00', approved: '11.10', submitted: '22.20', liability: '50.00', finalCost: '11.10' },
+          { code: 'MAT', desc: 'MATERIAL', itemCode: '47749900', itemDesc: 'COVER EXEMPLO', qty: '1.00', approved: '6.01', submitted: '12.03', liability: '50.00', finalCost: '6.01' },
+          { code: 'MAT', desc: 'MATERIAL', itemCode: '84160011', itemDesc: 'RING EXEMPLO', qty: '1.00', approved: '2.22', submitted: '4.44', liability: '50.00', finalCost: '2.22' },
+          { code: 'FR', desc: 'LABOUR', itemCode: '-79105AA05', itemDesc: 'GAUGE WHEEL ASSEMBLY PIVOT ARM', qty: '5.00', approved: '58.75', submitted: '117.50', liability: '50.00', finalCost: '58.75' },
+          { code: 'TRVL', desc: 'TRAVEL EXPENSES', itemCode: '-TRAVEL', itemDesc: 'TRAVEL COSTS', qty: '1.00', approved: '361.50', submitted: '723.00', liability: '50.00', finalCost: '361.50' }
+        ]
+      },
+      {
+        causalPart: '99881122',
+        causalDesc: 'BUCHA ACO EXEMPLO',
+        defectCode: '401',
+        defectDesc: 'Backlash',
+        failureCode: '79105AA',
+        failureDesc: 'GAUGE WHEEL',
+        currency: 'BRL',
+        otherDocs: 0,
+        expanded: false,
+        items: [
+          { code: 'MAT', desc: 'MATERIAL', itemCode: '99881122', itemDesc: 'BUCHA ACO EXEMPLO', qty: '20.00', approved: '100.60', submitted: '201.00', liability: '50.00', finalCost: '100.40' },
+          { code: 'FR', desc: 'LABOUR', itemCode: '-79105AA05', itemDesc: 'GAUGE WHEEL SERVICE', qty: '2.00', approved: '23.50', submitted: '47.00', liability: '50.00', finalCost: '23.50' }
+        ]
+      },
+      {
+        causalPart: '99880619',
+        causalDesc: 'BUCHA PLANTER EXEMPLO',
+        defectCode: '623',
+        defectDesc: 'Abnormal wear',
+        failureCode: '75200AF',
+        failureDesc: 'TOOL SUPPORT',
+        currency: 'BRL',
+        otherDocs: 0,
+        expanded: false,
+        items: [
+          { code: 'MAT', desc: 'MATERIAL', itemCode: '99880619', itemDesc: 'BUCHA PLANTER EXEMPLO', qty: '48.00', approved: '368.64', submitted: '737.28', liability: '50.00', finalCost: '368.64' },
+          { code: 'TRVL', desc: 'TRAVEL EXPENSES', itemCode: '-TRAVEL', itemDesc: 'TRAVEL COSTS', qty: '1.00', approved: '409.21', submitted: '818.42', liability: '50.00', finalCost: '409.21' }
+        ]
+      }
+    ];
+
+    // Fictional Debit Notes for Step 4
+    const debitNotes = [
+      { docNum: '0024000850', period: 'October 2022 - December 2022', company: 'CNH INDUSTRIAL BRASIL LTD (G358)', currency: 'BRL', amount: '1,608.02', uploadUser: '', uploadDate: '', hasAnalysis: false },
+      { docNum: '0024000256', period: 'January 2024 - March 2024', company: 'CNH INDUSTRIAL BRASIL LTD (G358)', currency: 'BRL', amount: '8,385.72', uploadUser: '', uploadDate: '', hasAnalysis: false },
+      { docNum: '0024000675', period: 'April 2025 - June 2025', company: 'CNH INDUSTRIAL BRASIL LTD (G358)', currency: 'BRL', amount: '317.45', uploadUser: '', uploadDate: '', hasAnalysis: false },
+      { docNum: '0024000249', period: 'April 2026 - June 2026', company: 'CNH INDUSTRIAL BRASIL LTD (G358)', currency: 'BRL', amount: '2,727.87', uploadUser: '', uploadDate: '', hasAnalysis: false },
+      { docNum: '0024000536', period: 'July 2026 - September 2026', company: 'CNH INDUSTRIAL BRASIL LTD (G358)', currency: 'BRL', amount: '1,341.33', uploadUser: '', uploadDate: '', hasAnalysis: false, isTarget: true }
+    ];
+
+    // Fictional Excel TF rows totaling exactly 1,341.33
+    const excelRows = [
+      { claim: '726000091001', dClaim: '202600501', mkt: 'BR', reg: 'LATAM', fDate: '12-jul-2026', pDate: '02-ago-2026', vin: 'EXAMP123456789001', van: '0019001122', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '606', defDesc: 'Flaw in material', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'MAT', posDesc: 'MATERIAL', item: '99881122', itemDesc: 'BUCHA ACO EXEMPLO', qty: '2.00', app: '11.10', sub: '22.20', liab: '50.00%', final: '11.10' },
+      { claim: '726000091001', dClaim: '202600501', mkt: 'BR', reg: 'LATAM', fDate: '12-jul-2026', pDate: '02-ago-2026', vin: 'EXAMP123456789001', van: '0019001122', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '606', defDesc: 'Flaw in material', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'MAT', posDesc: 'MATERIAL', item: '47749900', itemDesc: 'COVER EXEMPLO', qty: '1.00', app: '6.01', sub: '12.03', liab: '50.00%', final: '6.01' },
+      { claim: '726000091001', dClaim: '202600501', mkt: 'BR', reg: 'LATAM', fDate: '12-jul-2026', pDate: '02-ago-2026', vin: 'EXAMP123456789001', van: '0019001122', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '606', defDesc: 'Flaw in material', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'MAT', posDesc: 'MATERIAL', item: '84160011', itemDesc: 'RING EXEMPLO', qty: '1.00', app: '2.22', sub: '4.44', liab: '50.00%', final: '2.22' },
+      { claim: '726000091001', dClaim: '202600501', mkt: 'BR', reg: 'LATAM', fDate: '12-jul-2026', pDate: '02-ago-2026', vin: 'EXAMP123456789001', van: '0019001122', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '606', defDesc: 'Flaw in material', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'FR', posDesc: 'LABOUR', item: '-79105AA05', itemDesc: 'GAUGE WHEEL PIVOT ARM', qty: '5.00', app: '58.75', sub: '117.50', liab: '50.00%', final: '58.75' },
+      { claim: '726000091001', dClaim: '202600501', mkt: 'BR', reg: 'LATAM', fDate: '12-jul-2026', pDate: '02-ago-2026', vin: 'EXAMP123456789001', van: '0019001122', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '606', defDesc: 'Flaw in material', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'TRVL', posDesc: 'TRAVEL EXPENSES', item: '-TRAVEL', itemDesc: 'TRAVEL COSTS', qty: '1.00', app: '361.50', sub: '723.00', liab: '50.00%', final: '361.50' },
+      { claim: '726000091088', dClaim: '202600544', mkt: 'BR', reg: 'LATAM', fDate: '18-ago-2026', pDate: '09-set-2026', vin: 'EXAMP123456789002', van: '0019002233', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '401', defDesc: 'Backlash', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'MAT', posDesc: 'MATERIAL', item: '99881122', itemDesc: 'BUCHA ACO EXEMPLO', qty: '20.00', app: '100.40', sub: '200.80', liab: '50.00%', final: '100.40' },
+      { claim: '726000091088', dClaim: '202600544', mkt: 'BR', reg: 'LATAM', fDate: '18-ago-2026', pDate: '09-set-2026', vin: 'EXAMP123456789002', van: '0019002233', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'AXIAL-FLOW EX', part: '99881122', partDesc: 'BUCHA ACO EXEMPLO', def: '401', defDesc: 'Backlash', fm: '79105AA', fmDesc: 'GAUGE WHEEL', cur: 'BRL', pos: 'FR', posDesc: 'LABOUR', item: '-79105AA05', itemDesc: 'GAUGE WHEEL SERVICE', qty: '2.00', app: '23.50', sub: '47.00', liab: '50.00%', final: '23.50' },
+      { claim: '726000091112', dClaim: '202600589', mkt: 'BR', reg: 'LATAM', fDate: '25-ago-2026', pDate: '19-set-2026', vin: 'EXAMP123456789003', van: '0019003344', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'PLANTER EX', part: '99880619', partDesc: 'BUCHA PLANTER EXEMPLO', def: '623', defDesc: 'Abnormal wear', fm: '75200AF', fmDesc: 'TOOL SUPPORT', cur: 'BRL', pos: 'MAT', posDesc: 'MATERIAL', item: '99880619', itemDesc: 'BUCHA PLANTER EXEMPLO', qty: '48.00', app: '368.64', sub: '737.28', liab: '50.00%', final: '368.64' },
+      { claim: '726000091112', dClaim: '202600589', mkt: 'BR', reg: 'LATAM', fDate: '25-ago-2026', pDate: '19-set-2026', vin: 'EXAMP123456789003', van: '0019003344', plant: 'CNH SOROCABA', brand: 'CS', gamma: 'AG', model: 'PLANTER EX', part: '99880619', partDesc: 'BUCHA PLANTER EXEMPLO', def: '623', defDesc: 'Abnormal wear', fm: '75200AF', fmDesc: 'TOOL SUPPORT', cur: 'BRL', pos: 'TRVL', posDesc: 'TRAVEL EXPENSES', item: '-TRAVEL', itemDesc: 'TRAVEL COSTS', qty: '1.00', app: '409.21', sub: '818.42', liab: '50.00%', final: '409.21' }
+    ];
+
+    // ==================== NAVIGATION & TRAINING BAR ====================
+    function updateTrainingBar(step, htmlInstruction, showCompleteBtn = false) {
+      currentStep = step;
+      document.getElementById('step-badge').textContent = step === 0 ? 'INTRO' : `Step ${step} of 5`;
+      document.getElementById('step-instruction').innerHTML = htmlInstruction;
+      document.getElementById('btn-prev-step').classList.toggle('hidden', step <= 1);
+      document.getElementById('btn-complete-early').classList.toggle('hidden', !showCompleteBtn);
+
+      const dots = document.getElementById('step-dots');
+      dots.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.createElement('span');
+        dot.className = `w-2 h-2 rounded-full ${i <= step ? 'bg-[#c8102e]' : 'bg-gray-300'}`;
+        dots.appendChild(dot);
+      }
+    }
+
+    function goPrevStep() {
+      if (currentStep === 1) goToIntro();
+      else if (currentStep === 2) navigateTo('home');
+      else if (currentStep === 3) goToAgreements();
+      else if (currentStep === 4) goToClaimsOverview();
+      else if (currentStep === 5) goToFinancialOverview();
+    }
+
+    function setBreadcrumb(items) {
+      const bar = document.getElementById('breadcrumb-bar');
+      bar.innerHTML = items.map((item, idx) => {
+        if (idx === items.length - 1) {
+          return `<span class="text-gray-900 font-medium whitespace-nowrap">${item.label}</span>`;
+        }
+        return `<button onclick="${item.action}" class="hover:text-[#c8102e] hover:underline whitespace-nowrap">${item.label}</button><span class="text-gray-400">/</span>`;
+      }).join('');
+    }
+
+    function showView(viewId) {
+      ['view-intro', 'view-home', 'view-agreements', 'view-claims', 'view-financial', 'view-completed'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToIntro() {
+      showView('view-intro');
+      setBreadcrumb([
+        { label: 'Home', action: "goToIntro()" },
+        { label: 'TF Training Overview', action: "goToIntro()" }
+      ]);
+      updateTrainingBar(0, 'Review what you will learn in this <strong>TF (Technical Factor)</strong> supplier training, then click <strong>Start Training</strong> to begin.');
+    }
+
+    function navigateTo(target) {
+      if (target === 'home') {
+        showView('view-home');
+        setBreadcrumb([{ label: 'Home', action: "navigateTo('home')" }]);
+        updateTrainingBar(1, 'This is the first screen after clicking the Warranty Module. Here you can view your agreement by clicking <strong>Warranty Claims Management</strong>.');
+      } else if (target === 'agreements') {
+        goToAgreements();
+      }
+    }
+
+    function goToAgreements() {
+      showView('view-agreements');
+      setBreadcrumb([
+        { label: 'Home', action: "navigateTo('home')" },
+        { label: 'Warranty Claims Management', action: "goToAgreements()" }
+      ]);
+      updateTrainingBar(2, 'View the agreements linked to your user. To select the one you want to access, click the red WA Number. Click <strong>WA 00000000005000002759</strong> (TF method) as an example.');
+    }
+
+    function goToClaimsOverview() {
+      showView('view-claims');
+      setBreadcrumb([
+        { label: 'Home', action: "navigateTo('home')" },
+        { label: 'Warranty Claims Management', action: "goToAgreements()" },
+        { label: 'Claims Overview', action: "goToClaimsOverview()" }
+      ]);
+      renderClaimsTable();
+      updateTrainingBar(3, 'Here you can view all field claims where your PN is identified as the causal part. Click the <strong>+</strong> icon to expand costs item by item and check the <strong>% of liability</strong>. You can also attach documents under <strong>Other claim documents</strong> or click <strong>Excel download</strong>. When ready, click the <strong>Financial Overview</strong> tab.');
+      document.getElementById('tab-financial').classList.add('highlight-target');
+    }
+
+    function goToFinancialOverview() {
+      showView('view-financial');
+      setBreadcrumb([
+        { label: 'Home', action: "navigateTo('home')" },
+        { label: 'Warranty Claims Management', action: "goToAgreements()" },
+        { label: 'Financial Overview', action: "goToFinancialOverview()" }
+      ]);
+      renderDebitTable();
+      if (!excelOpenedOnce) {
+        updateTrainingBar(4, 'In the <strong>Financial Overview</strong> tab, click the spreadsheet icon under <strong>Claim details</strong> on debit note <strong>0024000536</strong> (BRL 1,341.33) to open the TF Excel report.');
+      } else {
+        updateTrainingBar(4, 'If you wish, you can click <strong>UPLOAD ANALYSIS</strong> on debit note <strong>0024000536</strong> to upload documentation related to that debit note.', true);
+      }
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderClaimsTable() {
+      const tbody = document.getElementById('claims-tbody');
+      tbody.innerHTML = '';
+
+      claimsData.forEach((claim, cIdx) => {
+        const first = claim.items[0];
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-gray-50 transition-colors';
+        tr.innerHTML = `
+          <td class="px-2 py-2.5 font-medium">${claim.causalPart}</td>
+          <td class="px-2 py-2.5">${claim.causalDesc}</td>
+          <td class="px-2 py-2.5">${claim.defectCode}</td>
+          <td class="px-2 py-2.5">${claim.defectDesc}</td>
+          <td class="px-2 py-2.5">${claim.failureCode}</td>
+          <td class="px-2 py-2.5">${claim.failureDesc}</td>
+          <td class="px-2 py-2.5">${claim.currency}</td>
+          <td class="px-2 py-2.5 text-center">
+            <button onclick="openClaimDocModal(${cIdx})" class="text-[#c8102e] font-bold hover:underline px-2 py-0.5 rounded hover:bg-red-50" title="Attach document to this claim">
+              ${claim.otherDocs}
+            </button>
+          </td>
+          <td class="px-2 py-2.5 text-center">
+            <button onclick="toggleClaimExpand(${cIdx})" class="w-5 h-5 rounded-sm bg-[#c8102e] hover:bg-[#9b0d24] text-white font-bold text-xs flex items-center justify-center mx-auto ${cIdx === 0 && !claim.expanded ? 'highlight-target' : ''}" title="${claim.expanded ? 'Collapse' : 'Expand cost items'}">
+              ${claim.expanded ? '−' : '+'}
+            </button>
+          </td>
+          <td class="px-2 py-2.5">${first.code}</td>
+          <td class="px-2 py-2.5">${first.desc}</td>
+          <td class="px-2 py-2.5">${first.itemCode}</td>
+          <td class="px-2 py-2.5">${first.itemDesc}</td>
+          <td class="px-2 py-2.5 text-right">${first.qty}</td>
+          <td class="px-2 py-2.5 text-right">${first.approved}</td>
+          <td class="px-2 py-2.5 text-right">${first.submitted}</td>
+          <td class="px-2 py-2.5 text-right">${first.liability}</td>
+          <td class="px-2 py-2.5 text-right font-semibold">${first.finalCost}</td>
+        `;
+        tbody.appendChild(tr);
+
+        if (claim.expanded) {
+          claim.items.slice(1).forEach(sub => {
+            const subTr = document.createElement('tr');
+            subTr.className = 'bg-red-50/40 text-gray-700';
+            subTr.innerHTML = `
+              <td colspan="9" class="px-2 py-1.5 text-right text-[10px] text-gray-400 italic">Cost sub-item:</td>
+              <td class="px-2 py-1.5 font-medium">${sub.code}</td>
+              <td class="px-2 py-1.5">${sub.desc}</td>
+              <td class="px-2 py-1.5">${sub.itemCode}</td>
+              <td class="px-2 py-1.5">${sub.itemDesc}</td>
+              <td class="px-2 py-1.5 text-right">${sub.qty}</td>
+              <td class="px-2 py-1.5 text-right">${sub.approved}</td>
+              <td class="px-2 py-1.5 text-right">${sub.submitted}</td>
+              <td class="px-2 py-1.5 text-right">${sub.liability}</td>
+              <td class="px-2 py-1.5 text-right font-medium">${sub.finalCost}</td>
+            `;
+            tbody.appendChild(subTr);
+          });
+        }
+      });
+    }
+
+    function toggleClaimExpand(idx) {
+      claimsData[idx].expanded = !claimsData[idx].expanded;
+      renderClaimsTable();
+    }
+
+    function toggleExpandAllClaims() {
+      const anyCollapsed = claimsData.some(c => !c.expanded);
+      claimsData.forEach(c => { c.expanded = anyCollapsed; });
+      renderClaimsTable();
+    }
+
+    function renderDebitTable() {
+      const tbody = document.getElementById('debit-tbody');
+      tbody.innerHTML = '';
+
+      debitNotes.forEach((row, idx) => {
+        const isExcelTarget = row.isTarget && !excelOpenedOnce;
+        const isUploadTarget = row.isTarget && excelOpenedOnce && !row.hasAnalysis;
+
+        const tr = document.createElement('tr');
+        tr.className = row.isTarget ? 'bg-red-50/30 hover:bg-red-50/60' : 'hover:bg-gray-50';
+        tr.innerHTML = `
+          <td class="px-3 py-2.5"><input type="checkbox" class="rounded border-gray-300" /></td>
+          <td class="px-3 py-2.5">
+            <span class="inline-flex text-[#c8102e]" title="Debit note PDF">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+          </td>
+          <td class="px-3 py-2.5 font-medium">${row.docNum}</td>
+          <td class="px-3 py-2.5 text-center text-gray-500"></td>
+          <td class="px-3 py-2.5">${row.period}</td>
+          <td class="px-3 py-2.5">${row.company}</td>
+          <td class="px-3 py-2.5">${row.currency}</td>
+          <td class="px-3 py-2.5 text-right font-semibold">${row.amount}</td>
+          <td class="px-3 py-2.5 text-gray-600">${row.uploadUser}</td>
+          <td class="px-3 py-2.5 text-gray-600">${row.uploadDate}</td>
+          <td class="px-3 py-2.5 text-center">
+            <button onclick="handleClaimDetailsClick(${row.isTarget ? 'true' : 'false'})" class="inline-flex items-center justify-center p-1 text-[#c8102e] hover:bg-red-100 rounded ${row.isTarget ? 'border border-[#c8102e]' : ''} ${isExcelTarget ? 'highlight-target' : ''}" title="${row.isTarget ? 'Open TF Excel (Claim details)' : 'Click the highlighted debit note: 0024000536'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </button>
+          </td>
+          <td class="px-3 py-2.5 text-center">
+            ${row.hasAnalysis ? `
+              <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold" title="Document uploaded">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                DOC
+              </span>
+            ` : ''}
+          </td>
+          <td class="px-3 py-2.5">
+            <button onclick="openAnalysisModal(${idx})" class="text-[#c8102e] font-bold hover:underline px-1.5 py-0.5 rounded ${isUploadTarget ? 'highlight-target' : ''}">
+              UPLOAD ANALYSIS
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handleClaimDetailsClick(isTarget) {
+      if (isTarget) {
+        openExcelModal();
+      } else {
+        showToast('For this training step, please click only the icon for the highlighted debit note: 0024000536.', 'info');
+      }
+    }
+
+    function renderExcelRows() {
+      const tbody = document.getElementById('excel-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      excelRows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="excel-row-num">${idx + 1}</td>
+          <td>${r.claim}</td>
+          <td>${r.dClaim}</td>
+          <td>${r.mkt}</td>
+          <td>${r.reg}</td>
+          <td>${r.fDate}</td>
+          <td>${r.pDate}</td>
+          <td>${r.vin}</td>
+          <td>${r.van}</td>
+          <td>${r.plant}</td>
+          <td>${r.brand}</td>
+          <td>${r.gamma}</td>
+          <td>${r.model}</td>
+          <td>${r.part}</td>
+          <td>${r.partDesc}</td>
+          <td>${r.def}</td>
+          <td>${r.defDesc}</td>
+          <td>${r.fm}</td>
+          <td>${r.fmDesc}</td>
+          <td>${r.cur}</td>
+          <td>${r.pos}</td>
+          <td>${r.posDesc}</td>
+          <td>${r.item}</td>
+          <td>${r.itemDesc}</td>
+          <td class="text-right">${r.qty}</td>
+          <td class="text-right">${r.app}</td>
+          <td class="text-right">${r.sub}</td>
+          <td class="text-right">${r.liab}</td>
+          <td class="text-right font-semibold">${r.final}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openExcelModal() {
+      renderExcelRows();
+      excelOpenedOnce = true;
+      openModal('modal-excel');
+    }
+
+    function closeExcelModal() {
+      closeModal('modal-excel');
+      if (currentStep === 4) {
+        renderDebitTable();
+        updateTrainingBar(4, 'If you wish, you can click <strong>UPLOAD ANALYSIS</strong> on debit note <strong>0024000536</strong> to upload documentation related to that debit note.', true);
+      }
+    }
+
+    function openClaimDocModal(idx) {
+      activeClaimDocIndex = idx;
+      document.getElementById('claim-doc-part').textContent = `${claimsData[idx].causalPart} - ${claimsData[idx].causalDesc}`;
+      document.getElementById('claim-doc-file').value = '';
+      document.getElementById('claim-doc-comment').value = '';
+      openModal('modal-claim-doc');
+    }
+
+    function submitClaimDoc() {
+      if (activeClaimDocIndex !== null) {
+        claimsData[activeClaimDocIndex].otherDocs += 1;
+        renderClaimsTable();
+        closeModal('modal-claim-doc');
+        showToast('Document attached to claim (simulation).', 'success');
+      }
+    }
+
+    function openAnalysisModal(idx) {
+      activeAnalysisRowIndex = idx;
+      document.getElementById('analysis-doc-num').textContent = debitNotes[idx].docNum;
+      document.getElementById('analysis-file').value = '';
+      document.getElementById('analysis-comment').value = '';
+      openModal('modal-upload-analysis');
+    }
+
+    function submitTechnicalAnalysis() {
+      if (activeAnalysisRowIndex !== null) {
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('en-US');
+        debitNotes[activeAnalysisRowIndex].uploadUser = 'EX0223A';
+        debitNotes[activeAnalysisRowIndex].uploadDate = dateStr;
+        debitNotes[activeAnalysisRowIndex].hasAnalysis = true;
+        renderDebitTable();
+        closeModal('modal-upload-analysis');
+        showToast('Document uploaded successfully!', 'success');
+        updateTrainingBar(5, 'You have successfully uploaded the documentation! Training completed.', true);
+        setTimeout(() => openCompletionModal(), 700);
+      }
+    }
+
+    function openCompletionModal() {
+      showView('view-completed');
+      setBreadcrumb([
+        { label: 'Home', action: "navigateTo('home')" },
+        { label: 'Warranty Claims Management', action: "goToAgreements()" },
+        { label: 'Training Completed', action: "openCompletionModal()" }
+      ]);
+      updateTrainingBar(5, 'Congratulations! You have completed all steps of the <strong>TF (Technical Factor)</strong> training.');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toggleSection(id) {
+      const sec = document.getElementById(id);
+      const icon = document.getElementById(id + '-icon');
+      const isHidden = sec.classList.toggle('hidden');
+      icon.textContent = isHidden ? '▼' : '▲';
+    }
+
+    function toggleGuideVisibility() {
+      document.getElementById('training-bar').classList.toggle('hidden');
+    }
+
+    function resetTraining() {
+      excelOpenedOnce = false;
+      claimsData.forEach(c => { c.otherDocs = 0; c.expanded = false; });
+      debitNotes.forEach(d => { d.uploadUser = ''; d.uploadDate = ''; d.hasAnalysis = false; });
+      goToIntro();
+      showToast('Training restarted.', 'info');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-700' : 'bg-[#333333]';
+      toast.className = `${bg} text-white text-xs font-medium px-4 py-2.5 rounded shadow-lg flex items-center gap-2 transition-all`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      goToIntro();
+    });
+  </script>
+</body>
+</html>
